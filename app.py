@@ -11,24 +11,26 @@ st.set_page_config(
     layout="wide",
 )
 
+# 6 boyut için pastel palet
 PASTEL_SUTUN_6 = ["#f497b6", "#fde073", "#7cc6fe", "#c8b6ff", "#fbc490", "#8ce0b3"]
 
+# K1-K8 için 1 adet pastel yeşil (#8ce0b3) içeren, karışmayan pastel palet
 PASTEL_SUTUN_8 = [
-    "#f497b6",
-    "#fde073",
-    "#7cc6fe",
-    "#c8b6ff",
-    "#fbc490",
-    "#8ce0b3",
-    "#f9b5d0",
-    "#d8b4fe",
+    "#f497b6",  # K1: Pastel pembe
+    "#fde073",  # K2: Pastel sarı
+    "#7cc6fe",  # K3: Pastel mavi
+    "#c8b6ff",  # K4: Pastel lavanta
+    "#fbc490",  # K5: Pastel şeftali
+    "#8ce0b3",  # K6: Pastel yeşil (1 adet)
+    "#f9b5d0",  # K7: Pudra pembe
+    "#d8b4fe",  # K8: Yumuşak leylak
 ]
 
-COLOR_ERKEK = "#7cc6fe"
-COLOR_KADIN = "#f497b6"
-COLOR_AEROBIK = "#7cc6fe"
-COLOR_ANAEROBIK = "#b8a9ff"
-COLOR_TREND = "#3730a3"
+COLOR_ERKEK = "#7cc6fe"       # Pastel mavi
+COLOR_KADIN = "#f497b6"       # Pastel tatlı pembe
+COLOR_AEROBIK = "#7cc6fe"     # Aerobik EDA: Gök mavisi
+COLOR_ANAEROBIK = "#b8a9ff"   # Anaerobik EDA: Yumuşak leylak
+COLOR_TREND = "#3730a3"       # Koyu indigo-mor eğilim çizgisi
 
 
 def fmt_tr(val, decimals=2):
@@ -215,28 +217,28 @@ st.markdown(
 
 def read_csv_smart(csv_path):
     encodings = ["utf-8-sig", "cp1254", "iso-8859-9", "latin1"]
-    for sep in [";", ",", "\t"]:
+    for sep in [";", "\t", ","]:
         for enc in encodings:
             try:
                 temp = pd.read_csv(csv_path, sep=sep, encoding=enc)
                 temp.columns = [str(c).replace("\ufeff", "").strip() for c in temp.columns]
-                if len(temp.columns) > 1:
+                if len(temp.columns) > 5:
                     return temp
             except Exception:
                 continue
 
-    for sep in [";", ",", "\t"]:
+    for enc in encodings:
         try:
-            temp = pd.read_csv(
-                csv_path, sep=sep, encoding="utf-8", encoding_errors="replace"
-            )
+            temp = pd.read_csv(csv_path, sep=None, engine="python", encoding=enc)
             temp.columns = [str(c).replace("\ufeff", "").strip() for c in temp.columns]
-            if len(temp.columns) > 1:
+            if len(temp.columns) > 5:
                 return temp
         except Exception:
             continue
 
-    df = pd.read_csv(csv_path, encoding="utf-8", encoding_errors="replace")
+    df = pd.read_csv(
+        csv_path, sep=";", encoding="utf-8", encoding_errors="replace", on_bad_lines="skip"
+    )
     df.columns = [str(c).replace("\ufeff", "").strip() for c in df.columns]
     return df
 
