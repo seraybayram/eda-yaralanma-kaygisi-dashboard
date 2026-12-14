@@ -30,6 +30,7 @@ COLOR_ERKEK = "#7cc6fe"       # Pastel mavi
 COLOR_KADIN = "#f497b6"       # Pastel tatlı pembe
 COLOR_AEROBIK = "#7cc6fe"     # Aerobik EDA: Gök mavisi
 COLOR_ANAEROBIK = "#b8a9ff"   # Anaerobik EDA: Yumuşak leylak
+COLOR_FAZ = "#7cc6fe"         # Faz seçili tek seri: Gök mavisi
 COLOR_TREND = "#3730a3"       # Koyu indigo-mor eğilim çizgisi
 
 
@@ -216,29 +217,16 @@ st.markdown(
 
 
 def read_csv_smart(csv_path):
-    encodings = ["utf-8-sig", "cp1254", "iso-8859-9", "latin1"]
-    for sep in [";", "\t", ","]:
-        for enc in encodings:
+    for sep in [";", ",", "\t"]:
+        for enc in ["utf-8-sig", "cp1254", "latin1"]:
             try:
                 temp = pd.read_csv(csv_path, sep=sep, encoding=enc)
                 temp.columns = [str(c).replace("\ufeff", "").strip() for c in temp.columns]
-                if len(temp.columns) > 5:
+                if len(temp.columns) > 1:
                     return temp
             except Exception:
                 continue
-
-    for enc in encodings:
-        try:
-            temp = pd.read_csv(csv_path, sep=None, engine="python", encoding=enc)
-            temp.columns = [str(c).replace("\ufeff", "").strip() for c in temp.columns]
-            if len(temp.columns) > 5:
-                return temp
-        except Exception:
-            continue
-
-    df = pd.read_csv(
-        csv_path, sep=";", encoding="utf-8", encoding_errors="replace", on_bad_lines="skip"
-    )
+    df = pd.read_csv(csv_path, encoding="utf-8-sig")
     df.columns = [str(c).replace("\ufeff", "").strip() for c in df.columns]
     return df
 
@@ -343,6 +331,7 @@ def resolve_eda_series(sub_df, egz_turu, faz):
         cols = [c for c in ["Ana_EDA_Aktif", "Ana_EDA_Soguma", "Ana_EDA_Dinlenme"] if c in sub_df.columns]
         return sub_df[cols].mean(axis=1) if cols else pd.Series(index=sub_df.index, dtype=float)
 
+    # egz_turu == "Tümü"
     if f_key and f"Faz_EDA_{f_key}" in sub_df.columns:
         return sub_df[f"Faz_EDA_{f_key}"]
     if f_key:
@@ -624,6 +613,7 @@ with g_bot_l:
                 )
                 max_e = g_m[col_use].max() if not g_m.empty else 18.0
             else:
+                # f_egz == "Tümü" ve faz seçili (örn. Dinlenme)
                 pairs = []
                 if f"Aer_EDA_{f_key}" in filtreli.columns:
                     pairs.append((f"Aerobik ({f_faz})", f"Aer_EDA_{f_key}"))
@@ -647,6 +637,7 @@ with g_bot_l:
                     )
                     max_e = df_p["Ortalama_EDA"].max() if not df_p.empty else 18.0
         else:
+            # f_faz == "Tümü"
             pairs = []
             if f_egz in ["Tümü", "Aerobik"] and "Genel_Aer_EDA_Ort" in filtreli.columns:
                 pairs.append(("Aerobik", "Genel_Aer_EDA_Ort"))
