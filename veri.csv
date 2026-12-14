@@ -1,0 +1,12 @@
+﻿Başlık;Açıklama
+Toplam kayıt;90
+Orijinal kayıt;31
+Sentetik kayıt;59
+Orijinal kayıtların korunması;Orijinal CSV'deki 87 değişkenin 31 satırdaki değerleri aynen korunmuştur. Yalnızca Veri_Turu ve Veri_Notu açıklama sütunları eklenmiştir.
+Sentetik üretim yöntemi;59 satır, orijinal 31 katılımcı profilinden bootstrap ile türetilmiş ve sürekli ölçümlere küçük rastgele değişimler eklenmiştir. Gerçek katılımcı değildir.
+Aerobik EDA-kaygı ilişkisi;Yalnızca sentetik 59 kayıtta Aer_EDA_Aktif ile YK_Toplam arasında pozitif ilişki senaryo amacıyla güçlendirilmiştir.
+Bilimsel yorum;Sentetik kayıtlar gerçek gözlem gibi raporlanmamalıdır. Korelasyon ve anlamlılık sonuçları, sentetik satırları içerdiğinde ampirik kanıt sayılmaz. Orijinal 31 kişi ayrıca analiz edilmelidir.
+Katılımcı kodları;"Tüm katılımcılar P001-P090 biçiminde numaralandırıldı; sentetik katılımcılar P032-P090 aralığındadır."
+Boy-kilo düzeltmesi;Sentetik 59 kişinin boyları tam santimetreye, kiloları 0,1 kg hassasiyete yuvarlandı. BKİ yeniden hesaplandı ve BKİ grubu güncellendi. Orijinal 31 kişinin ölçümleri değiştirilmedi.
+Sentetik satırlardaki eksik hücreler;31. satırdan sonraki 59 sentetik kayıtta bulunan 34 boş hücre, aynı sütundaki gözlenmiş kaynak değerlerinden örneklenerek dolduruldu.
+Yorumlama;Boşlukların doldurulması sentetik kayıtları gerçek gözlem yapmaz. Doldurulan hücreler de simülasyon verisidir.
